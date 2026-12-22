@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FORMA — A calm, editorial personal workspace for music, expenses, focus, notes, and daily habits.">
+<title>Forma — Your personal space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-atmosphere" aria-hidden="true"></div>
+<div class="bg-texture" id="bgTexture" aria-hidden="true"></div>
+
+<!-- Shared hidden image input for artist cover photography -->
+<input type="file" id="coverUploadInput" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.png,.webp,.gif,.avif" multiple hidden aria-label="Upload artist cover photographs">
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brandmark">f</div>
+      <div class="brand-wordmark">forma<span> / SPACE</span></div>
+    </div>
+
+    <div class="side-nav-wrap">
+      <div class="side-label">YOUR WORKSPACE</div>
+      <nav class="nav" id="nav" aria-label="Workspace navigation">
+        <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+        <button data-page="expenses"><span class="ico">↗</span>Expenses</button>
+        <button data-page="timer"><span class="ico">◷</span>Focus timer</button>
+        <button data-page="music"><span class="ico">♫</span>Music library</button>
+        <button data-page="notes"><span class="ico">▤</span>Notes</button>
+        <button data-page="habits"><span class="ico">✳</span>Habits</button>
+        <button data-page="settings"><span class="ico">⚙</span>Appearance</button>
+      </nav>
+    </div>
+
+    <div class="side-account" id="sidebarAccount">
+      <button type="button" class="side-account-btn" id="sidebarAccountBtn" data-go="settings">
+        <span class="side-avatar" id="sidebarAvatar">○</span>
+        <span class="side-account-copy">
+          <strong id="sidebarAccountTitle">Sign in</strong>
+          <small id="sidebarAccountSub">Sync your workspace</small>
+        </span>
+        <span class="side-account-dot" id="sidebarAccountDot" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="side-bottom">A little more intentional, every day.<br><span>Your space. Your pace.</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-copy">
+        <div class="eyebrow" id="todayLabel">YOUR PERSONAL SPACE</div>
+        <div class="topbar-sub">Make room for what matters.</div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="auth-pill" id="authTopBtn" title="Account & sync">
+          <span class="auth-pill-dot" aria-hidden="true"></span>
+          <span id="authTopLabel">Sign in</span>
+        </button>
+        <button type="button" class="pill" id="paletteBtn" title="Quick actions (Ctrl/⌘ + K)">⌘ K</button>
+        <button type="button" class="iconbtn" id="quickTheme" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button>
+        <button type="button" class="pill" id="datePill">Today</button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page active" id="page-home">
+      <div class="overview-hero">
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">YOUR SPACE, YOUR RHYTHM</div>
+          <h1 class="heading">A little more you.<br><em>Every single day.</em></h1>
+          <p class="sub">Everything you want to keep moving — music, money, focus and the small things that add up.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn primary" data-go="timer">Start focusing <span>↗</span></button>
+            <button type="button" class="btn hero-secondary" data-go="music">Open music library</button>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-sphere"></div>
+          <div class="hero-spark spark-one">✳</div>
+          <div class="hero-spark spark-two">✦</div>
+          <div class="hero-note">ISSUE NO. 01<br>MAKE SPACE<br>FOR YOURSELF</div>
+        </div>
+      </div>
+
+      <div class="overview-heading">
+        <div>
+          <div class="eyebrow">YOUR EVERYDAY DASHBOARD</div>
+          <h2>What’s happening?</h2>
+        </div>
+        <span class="muted overview-date" id="overviewDate"></span>
+      </div>
+
+      <div class="overview-grid">
+        <!-- 01 / FEATURED MUSIC SHOWCASE (2 COLS) -->
+        <article class="overview-card music-overview" role="link" tabindex="0" data-go="music" aria-label="Open Music library">
+          <div class="music-bg-blur" id="musicBgBlur" aria-hidden="true"></div>
+          <div class="music-scrim" aria-hidden="true"></div>
+
+          <div class="overview-card-top">
+            <span class="overview-kicker">01 / SOUNDTRACK</span>
+            <div class="music-card-actions">
+              <button type="button" class="glass-chip" id="overviewCoverUploadBtn" title="Upload artist photograph">↑ Photo</button>
+              <button type="button" class="glass-icon" id="overviewVinylToggle" title="Pause or spin vinyl" aria-label="Toggle vinyl spin">❚❚</button>
+              <span class="overview-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
+
+          <div class="music-art-wrap">
+            <div class="music-art spinning" id="musicArt" data-artist="">
+              <div class="music-art-glow" aria-hidden="true"></div>
+
+              <!-- Large realistic 12-inch vinyl LP emerging from behind the sleeve -->
+              <div class="vinyl-stage" id="vinylStage" aria-hidden="true">
+                <div class="vinyl-shadow"></div>
+                <div class="vinyl-disc" id="vinylDisc">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-deadwax"></div>
+                  <div class="vinyl-label" id="vinylLabel">
+                    <div class="vinyl-label-img" id="vinylLabelImg"></div>
+                    <div class="vinyl-label-ring"></div>
+                    <span class="vinyl-label-text" id="vinylLabelText">SIDE A · 33⅓</span>
+                  </div>
+                  <div class="disc-hole"></div>
+                </div>
+                <div class="vinyl-sheen"></div>
+              </div>
+
+              <!-- Art-directed album sleeve / photographic artist portrait -->
+              <div class="album-sleeve" id="artistPortrait" aria-label="Album cover artwork">
+                <div class="sleeve-typographic" id="sleeveTypographic">
+                  <div class="sleeve-edition">EDITION 01 · LP</div>
+                  <div class="sleeve-monogram" id="artistInitial">♪</div>
+                  <div class="sleeve-rule"></div>
+                  <div class="sleeve-tag" id="sleeveTag">NOW SPINNING</div>
+                </div>
+                <img id="artistPhoto" class="artist-photo" alt="" draggable="false" hidden>
+                <div class="sleeve-lighting" aria-hidden="true"></div>
+                <div class="sleeve-grain" aria-hidden="true"></div>
+                <div class="sleeve-border" aria-hidden="true"></div>
+                <div class="sleeve-stamp" id="sleeveStamp">STEREO</div>
+              </div>
+
+              <!-- Editorial art direction caption -->
+              <div class="art-caption">
+                <div class="art-caption-kicker">FEATURED EDITION</div>
+                <span class="art-title" id="artistName">YOUR COVER</span>
+                <small class="art-mood" id="artistMood">UPLOAD ARTWORK</small>
+                <div class="art-controls" id="artControls">
+                  <button type="button" class="art-nav-btn" id="prevCoverBtn" title="Previous cover" aria-label="Previous cover">‹</button>
+                  <div class="art-dots" id="artDots"></div>
+                  <button type="button" class="art-nav-btn" id="nextCoverBtn" title="Next cover" aria-label="Next cover">›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-card-bottom">
+            <div>
+              <h3>Music</h3>
+              <p id="overviewMusicMeta">Your soundtrack, on repeat.</p>
+            </div>
+            <span class="overview-count" id="overviewMusicCount">0 saved</span>
+          </div>
+        </article>
+
+        <!-- 02 / FOCUS TIMER LIVE PREVIEW -->
+        <button type="button" class="overview-card focus-overview" data-go="timer">
+          <div class="overview-card-top">
+            <span class="overview-kicker">02 / ATTENTION</span>
+            <span class="overview-arrow">↗</span>
+          </div>
+          <div class="focus-visual" id="overviewFocusVisual">
+            <div class="focus-halo"></div>
+            <div class="focus-mini-wrap">
+              <svg class="focus-mini-svg" viewBox="0 0 128 128" aria-hidden="true">
+                <circle class="mini-track" cx="64" cy="64" r="54"></circle>
+                <circle class="mini-progress" id="overviewTimerArc" cx="64" cy="64" r="54" stroke-dasharray="339.29" stroke-dashoffset="92"></circle>
+              </svg>
+              <div class="focus-mini-center">
+                <span id="overviewTimerDigits">25</span>
+                <small id="overviewTimerLabel">MIN</small>
+              </div>
+            </div>
+            <div class="focus-live-chip" id="overviewTimerChip">Ready</div>
+          </div>
+          <div class="overview-card-bottom">
+            <div>
+              <h3>Focus</h3>
+              <p id="overviewTimerMeta">One thing at a time.</p>
+            </div>
+            <span class="overview-count" id="overviewFocusToday">Reset your mind</span>
+          </div>
+        </button>
+
+        <!-- 03 / EXPENSES -->
+        <button type="button" class="overview-card expense-overview" data-go="expenses">
+          <div class="overview-card-top">
+            <span class="overview-kicker">03 / MONEY</span>
+            <span class="overview-arrow">↗</span>
+          </div>
+          <div class="expense-visual">
+            <div class="expense-bars" id="overviewExpenseBars">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="expense-badge-wrap">
+              <div class="expense-orb">↗</div>
+              <span class="expense-pulse-ring" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="overview-card-bottom">
+            <div>
+              <h3>Expenses</h3>
+              <p id="overviewExpenseMeta">Keep track without the stress.</p>
+            </div>
+            <span class="overview-count" id="overviewExpenseCount">0 entries</span>
+          </div>
+        </button>
+
+        <!-- 04 / NOTES -->
+        <button type="button" class="overview-card notes-overview" data-go="notes">
+          <div class="overview-card-top">
+            <span class="overview-kicker">04 / THOUGHTS</span>
+            <span class="overview-arrow">↗</span>
+          </div>
+          <div class="notes-visual">
+            <div class="note-sheet sheet-far" aria-hidden="true"></div>
+            <div class="note-sheet sheet-back" aria-hidden="true"></div>
+            <div class="note-sheet sheet-front">
+              <span class="note-sheet-title" id="overviewNotePreview">dear future me,</span>
+              <i></i><i></i><i></i>
+              <b>✳</b>
+            </div>
+          </div>
+          <div class="overview-card-bottom">
+            <div>
+              <h3>Notes</h3>
+              <p>Catch the thought before it goes.</p>
+            </div>
+            <span class="overview-count" id="overviewNotesCount">0 notes</span>
+          </div>
+        </button>
+
+        <!-- 05 / HABITS -->
+        <button type="button" class="overview-card habits-overview" data-go="habits">
+          <div class="overview-card-top">
+            <span class="overview-kicker">05 / LITTLE WINS</span>
+            <span class="overview-arrow">↗</span>
+          </div>
+          <div class="habits-visual">
+            <div class="habit-tiles" id="overviewHabitTiles">
+              <div class="habit-check checked">✓</div>
+              <div class="habit-check checked">✓</div>
+              <div class="habit-check">·</div>
+              <div class="habit-check">·</div>
+            </div>
+            <div class="habit-progress"><span id="habitProgressFill"></span></div>
+          </div>
+          <div class="overview-card-bottom">
+            <div>
+              <h3>Habits</h3>
+              <p>Small steps become your story.</p>
+            </div>
+            <span class="overview-count" id="overviewHabitsCount">0 done today</span>
+          </div>
+        </button>
+
+        <!-- 06 / DAILY INTENTION EDITORIAL BANNER (FULL WIDTH) -->
+        <div class="overview-card intention-overview">
+          <div class="intention-left">
+            <div class="overview-card-top">
+              <span class="overview-kicker">06 / YOUR INTENTION</span>
+              <span class="intention-saved-dot" id="intentionSavedState">Saved</span>
+            </div>
+            <div class="intention-quote">“Make today count in your <em>own way.</em>”</div>
+          </div>
+          <div class="intention-right">
+            <label class="intention-label" for="intention">Today’s focus note</label>
+            <textarea class="field intention-field" id="intention" placeholder="Write a quiet intention or reminder for today…" aria-label="Your daily intention"></textarea>
+            <div class="overview-card-bottom">
+              <div>
+                <h3>Make it yours</h3>
+                <p>Give your day a gentle direction.</p>
+              </div>
+              <span class="overview-count">Keep going ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overview-footer">
+        <span class="footer-star">✳</span>
+        <span>Progress, not perfection.</span>
+        <span class="footer-line"></span>
+        <span class="muted">Your space. Your pace.</span>
+      </div>
+    </section>
+
+    <!-- EXPENSES -->
+    <section class="page" id="page-expenses">
+      <div class="eyebrow">MONEY, MADE CLEAR</div>
+      <h1 class="heading">Expenses.</h1>
+      <p class="sub">Track what comes in, what goes out, and where it goes.</p>
+
+      <div class="grid stats">
+        <div class="card stat-card"><div class="stat-label">Total income</div><div class="stat-value" id="incomeTotal">₹0</div></div>
+        <div class="card stat-card"><div class="stat-label">Total expenses</div><div class="stat-value" id="expenseTotal">₹0</div></div>
+        <div class="card stat-card"><div class="stat-label">Net balance</div><div class="stat-value" id="netTotal">₹0</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="cardhead"><div class="cardtitle">Add a transaction</div><span class="muted" id="txSyncHint" style="font-size:11px">Stored locally</span></div>
+        <form id="expenseForm" class="formrow">
+          <input class="field" id="txName" placeholder="What was it for?" required>
+          <input class="field" id="txAmount" type="number" min=".01" step=".01" placeholder="Amount ₹" required style="max-width:140px">
+          <select class="field" id="txType"><option value="expense">Expense</option><option value="income">Income</option></select>
+          <select class="field" id="txCategory"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Education</option><option>Health</option><option>Other</option></select>
+          <input class="field" id="txDate" type="date" required>
+          <button class="btn primary" type="submit">＋ Add</button>
+        </form>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <div class="cardhead"><div class="cardtitle">Transactions</div><input class="field" id="txSearch" placeholder="Search..." style="max-width:160px;padding:8px 11px"></div>
+          <div id="transactionList"></div>
+        </div>
+        <div class="card">
+          <div class="cardhead"><div class="cardtitle">Spending by category</div></div>
+          <div id="categoryBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUS TIMER -->
+    <section class="page" id="page-timer">
+      <div class="eyebrow">PROTECT YOUR ATTENTION</div>
+      <h1 class="heading">Time, on your terms.</h1>
+      <p class="sub">A dedicated space for focus, breaks and keeping your own pace.</p>
+
+      <div class="card timerbox">
+        <div class="timer-tabs">
+          <button type="button" class="active" data-mode="stopwatch">Stopwatch</button>
+          <button type="button" data-mode="timer">Countdown</button>
+          <button type="button" data-mode="pomodoro">Pomodoro</button>
+        </div>
+
+        <div class="timer-stage">
+          <div class="timer-ambient-glow" id="timerAmbientGlow" aria-hidden="true"></div>
+          <div class="timer-ring" id="timerRing">
+            <svg class="timer-svg" viewBox="0 0 360 360" aria-hidden="true">
+              <defs>
+                <linearGradient id="timerArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--accent)"></stop>
+                  <stop offset="60%" stop-color="var(--accent-warm, #f2a982)"></stop>
+                  <stop offset="100%" stop-color="var(--accent)"></stop>
+                </linearGradient>
+                <filter id="timerGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+                  <feMerge>
+                    <feMergeNode in="blur"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                  </feMerge>
+                </filter>
+              </defs>
+              <g class="timer-ticks" id="timerTicks"></g>
+              <circle class="timer-track" cx="180" cy="180" r="154"></circle>
+              <circle class="timer-progress-glow" id="timerProgressGlow" cx="180" cy="180" r="154"></circle>
+              <circle class="timer-progress" id="timerProgress" cx="180" cy="180" r="154" stroke="url(#timerArcGrad)"></circle>
+              <g id="timerOrbGroup" transform="rotate(0 180 180)">
+                <circle class="timer-orb-halo" cx="180" cy="26" r="10"></circle>
+                <circle class="timer-orb" cx="180" cy="26" r="5"></circle>
+              </g>
+            </svg>
+
+            <div class="timer-inner">
+              <div class="timer-status-pill" id="timerStatusPill">READY</div>
+              <div class="timer-caption" id="timerCaption">STOPWATCH</div>
+              <div class="bigtime" id="clock">00:00.00</div>
+              <div class="muted timer-hint" id="timerHint">Every minute is a fresh start.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formrow" id="timerCustom" style="justify-content:center;display:none">
+          <input class="field" type="number" id="minutes" min="1" max="999" value="25" style="max-width:110px">
+          <span class="muted" style="align-self:center;font-size:12px">minutes</span>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn primary" id="startTimer">Start</button>
+          <button type="button" class="btn" id="resetTimer">Reset</button>
+          <button type="button" class="btn" id="lapTimer">Lap</button>
+        </div>
+
+        <div class="preset" id="presets">
+          <button type="button" data-min="5">5 min</button>
+          <button type="button" data-min="15">15 min</button>
+          <button type="button" data-min="25">25 min</button>
+          <button type="button" data-min="45">45 min</button>
+          <button type="button" data-min="60">60 min</button>
+        </div>
+
+        <div class="focus-today muted" id="focusToday"></div>
+        <div id="laps" class="laps-list"></div>
+      </div>
+    </section>
+
+    <!-- MUSIC LIBRARY -->
+    <section class="page" id="page-music">
+      <div class="eyebrow">YOUR PERSONAL SOUNDTRACK</div>
+      <h1 class="heading">Music library.</h1>
+      <p class="sub">Play Spotify and YouTube links inside FORMA, upload audio files to your private cloud library, and curate your vinyl cover photography.</p>
+
+      <!-- Cover Artwork Manager -->
+      <div class="card cover-manager" style="margin-bottom:16px">
+        <div class="cardhead">
+          <div>
+            <div class="cardtitle">Vinyl &amp; artist cover artwork</div>
+            <p class="muted" style="font-size:12px;margin:4px 0 0">Upload your own artist photographs. Saved permanently in this browser and remembered on refresh.</p>
+          </div>
+          <div class="cover-manager-actions">
+            <label class="toggle-chip" title="Automatically cycle between covers">
+              <input type="checkbox" id="autoRotateCovers">
+              <span>Auto-cycle</span>
+            </label>
+            <button type="button" class="btn primary" id="musicPageUploadCoverBtn">↑ Upload artist photo</button>
+          </div>
+        </div>
+        <div class="cover-editor-row">
+          <input class="field" id="coverArtistNameInput" placeholder="Artist / album title">
+          <input class="field" id="coverMoodInput" placeholder="Subtitle / mood">
+          <button type="button" class="btn" id="saveCoverMetaBtn">Save caption</button>
+        </div>
+        <div class="cover-gallery" id="coverGallery"></div>
+      </div>
+
+      <div class="grid two" style="margin-bottom:16px">
+        <div class="card">
+          <div class="cardtitle" style="margin-bottom:8px">Play a link</div>
+          <p class="muted" style="font-size:12px">Paste a Spotify or YouTube song, album, playlist or video URL. FORMA embeds the official player.</p>
+          <form id="musicForm" class="grid" style="gap:9px">
+            <input class="field" id="musicName" placeholder="Name (e.g. late night drive)" required>
+            <input class="field" id="musicArtist" placeholder="Artist / creator (optional)">
+            <input class="field" id="musicUrl" type="url" placeholder="Paste Spotify or YouTube link" required>
+            <button class="btn primary">＋ Add to favourites</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="cardtitle" style="margin-bottom:8px">Upload your own music</div>
+          <p class="muted" style="font-size:12px">Upload MP3, M4A, WAV or OGG files to your private Supabase cloud storage. Sign in and connect your project in Appearance first.</p>
+          <input class="field" id="audioFiles" type="file" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/wav,audio/ogg,audio/aac,audio/flac,.mp3,.m4a,.wav,.ogg,.aac,.flac" multiple style="width:100%">
+          <div class="formrow" style="margin-top:10px">
+            <button class="btn primary" id="uploadAudio" type="button">↑ Upload to cloud</button>
+            <span class="muted" id="uploadStatus" style="font-size:11px;align-self:center"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="cardhead"><div class="cardtitle">Now playing</div><span class="muted" id="playerSource">Choose a track</span></div>
+        <div id="musicPlayer" class="empty">Your selected Spotify or YouTube player, or uploaded audio, will appear here.</div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><div class="cardtitle">Your favourites</div><span class="muted" id="musicCount">0 saved</span></div>
+        <div id="musicList"></div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="page" id="page-notes">
+      <div class="eyebrow">THOUGHTS WORTH KEEPING</div>
+      <h1 class="heading">The little notebook.</h1>
+      <p class="sub">Capture ideas, reminders, random thoughts and plans before they disappear.</p>
+
+      <div class="card note-composer" style="margin-bottom:16px">
+        <form id="noteForm">
+          <input class="field" id="noteTitle" placeholder="Give this note a title..." required style="width:100%;margin-bottom:10px">
+          <textarea class="field" id="noteBody" placeholder="Start writing..." required style="width:100%;height:125px;resize:vertical"></textarea>
+          <div style="text-align:right;margin-top:10px"><button class="btn primary">Save note ↗</button></div>
+        </form>
+      </div>
+      <div class="grid notes-grid" id="noteList"></div>
+    </section>
+
+    <!-- HABITS -->
+    <section class="page" id="page-habits">
+      <div class="eyebrow">SMALL STEPS ADD UP</div>
+      <h1 class="heading">Daily habits.</h1>
+      <p class="sub">Build a streak by showing up. No pressure to be perfect.</p>
+
+      <div class="card">
+        <div class="cardhead">
+          <div>
+            <div class="cardtitle">Today's check-in</div>
+            <div class="muted" id="habitSummaryLine" style="font-size:12px;margin-top:2px">0 of 0 completed</div>
+          </div>
+          <span class="muted" id="habitDate"></span>
+        </div>
+        <div class="habits-page-meter"><span id="habitPageMeterFill"></span></div>
+        <div id="habitList"></div>
+        <form id="habitForm" class="formrow" style="margin-top:17px">
+          <input class="field" id="habitName" placeholder="Add a habit..." required>
+          <button class="btn primary">＋ Add habit</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- APPEARANCE & ACCOUNT -->
+    <section class="page" id="page-settings">
+      <div class="eyebrow">MAKE IT FEEL LIKE YOURS</div>
+      <h1 class="heading">Your atmosphere.</h1>
+      <p class="sub">Switch the mood, change the palette and manage your private cloud session.</p>
+
+      <div class="grid settings-grid">
+        <div class="card">
+          <div class="cardtitle">Light or dark?</div>
+          <p class="muted" style="font-size:12px">Choose the mode that feels right.</p>
+          <div class="formrow">
+            <button type="button" class="theme-option" data-mode-theme="light">☀️ Light mode</button>
+            <button type="button" class="theme-option" data-mode-theme="dark">☾ Dark mode</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardtitle">Colour worlds</div>
+          <p class="muted" style="font-size:12px">Four calm palettes, one warm accent.</p>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <button type="button" class="theme-option" data-theme="default"><span class="theme-dot" style="background:#173d35"></span>Forest &amp; ivory</button>
+            <button type="button" class="theme-option" data-theme="ocean"><span class="theme-dot" style="background:#244b50"></span>Coastal</button>
+            <button type="button" class="theme-option" data-theme="rose"><span class="theme-dot" style="background:#573d42"></span>Soft rose</button>
+            <button type="button" class="theme-option" data-theme="sand"><span class="theme-dot" style="background:#57462f"></span>Warm sand</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardtitle">Background texture</div>
+          <p class="muted" style="font-size:12px">Pick a subtle atmosphere layered over ambient gradients.</p>
+          <div class="swatches">
+            <button type="button" class="swatch selected" data-bg="plain" style="background:#f2efe6" title="Plain"></button>
+            <button type="button" class="swatch" data-bg="dots" style="background-color:#f2efe6;background-image:radial-gradient(#9aab9f 1px,transparent 1px);background-size:8px 8px" title="Dots"></button>
+            <button type="button" class="swatch" data-bg="grid" style="background-color:#f2efe6;background-image:linear-gradient(#9aab9f55 1px,transparent 1px),linear-gradient(90deg,#9aab9f55 1px,transparent 1px);background-size:9px 9px" title="Grid"></button>
+            <button type="button" class="swatch" data-bg="lines" style="background:repeating-linear-gradient(135deg,#f2efe6,#f2efe6 5px,#d8ded5 6px,#f2efe6 7px)" title="Lines"></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardtitle">Your data</div>
+          <p class="muted" style="font-size:12px">Entries stay in this browser until you connect and sign in. After sign-in, expenses, notes, habits and preferences sync to your private cloud workspace. Export a backup anytime.</p>
+          <div class="formrow">
+            <button type="button" class="btn" id="exportData">↓ Export backup</button>
+            <button type="button" class="btn" id="importData">↑ Restore backup</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+            <button type="button" class="btn" id="clearData" style="color:var(--accent)">Clear all data</button>
+          </div>
+        </div>
+
+        <!-- ACCOUNT & CLOUD SYNC CARD -->
+        <div class="card account-card" style="grid-column:1/-1" id="accountCard">
+          <div class="cardhead">
+            <div>
+              <div class="cardtitle">Account &amp; cloud workspace</div>
+              <p class="muted" style="font-size:12px;margin:4px 0 0">Your session stays signed in on this browser origin across refreshes.</p>
+            </div>
+            <span class="account-state-badge" id="accountStateBadge">Signed out</span>
+          </div>
+
+          <!-- Logged-out controls -->
+          <div class="auth-panel" id="sbSignedOutView">
+            <div class="formrow" style="margin-top:8px">
+              <input class="field" id="sbEmail" type="email" placeholder="Email" autocomplete="email">
+              <input class="field" id="sbPassword" type="password" placeholder="Password" autocomplete="current-password">
+              <button class="btn primary" id="sbLogin" type="button">Sign in</button>
+              <button class="btn" id="sbSignup" type="button">Create account</button>
+            </div>
+          </div>
+
+          <!-- Logged-in controls -->
+          <div class="auth-panel signed-in-panel" id="sbSignedInView" hidden>
+            <div class="signed-in-identity">
+              <div class="signed-in-avatar" id="sbUserAvatar">F</div>
+              <div class="signed-in-copy">
+                <strong id="sbUserEmail">user@example.com</strong>
+                <span class="muted" id="sbUserMeta">Workspace synced · Persistent session active</span>
+              </div>
+            </div>
+            <div class="signed-in-actions">
+              <button class="btn" id="sbSyncNow" type="button">↻ Sync now</button>
+              <button class="btn btn-logout" id="sbLogout" type="button">Sign out</button>
+            </div>
+          </div>
+
+          <div class="stat-note" id="sbStatus" style="margin-top:12px">FORMA cloud project is ready. Connect, then create your private account or sign in.</div>
+
+          <details class="sb-config-details">
+            <summary>Supabase project connection settings</summary>
+            <p class="muted" style="font-size:11px;margin:8px 0">Use your Project URL and publishable/anon key only — never paste a service-role key.</p>
+            <div class="grid sb-config-grid">
+              <input class="field" id="sbUrl" placeholder="Supabase Project URL (https://...supabase.co)">
+              <input class="field" id="sbKey" placeholder="Supabase anon / publishable key">
+            </div>
+            <button class="btn" id="sbConnect" type="button" style="margin-top:10px">Connect / save project settings</button>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="palette" id="palette" aria-label="Quick actions">
+  <input id="paletteInput" autocomplete="off" placeholder="Try “spent 40 chai”, “note call home”, or a song name">
+  <div id="paletteList" role="listbox"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
