@@ -220,6 +220,7 @@
       #fmpRoot.is-pip #fmpViewToggleBtn { display: none !important; }
 
       .fmp-bg-blur {
+        display: none !important;
         position: absolute;
         inset: 0;
         background-size: cover;
@@ -491,16 +492,82 @@
         cursor: pointer;
       }
 
-      .fmp-transport {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 4px;
-        flex-shrink: 0;
-      }
-      .fmp-transport.is-embedded-nav {
-        justify-content: space-around;
-      }
+      
+.fmp-transport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 3%, 17px);
+  padding: 0 34px;
+  min-height: 42px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.fmp-transport .fmp-ctrl {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  font-size: 15px;
+}
+
+.fmp-transport .fmp-ctrl.is-play {
+  flex-basis: 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 16px;
+  margin: 0;
+  transform: none;
+}
+
+.fmp-transport .fmp-ctrl.is-play:hover {
+  transform: scale(1.06);
+}
+
+/* Keep queue at the far right */
+#fmpQueueBtn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Spotify / embedded playback */
+.fmp-transport.is-embedded-nav {
+  gap: 20px;
+}
+
+.fmp-transport.is-embedded-nav #fmpShuffleBtn,
+.fmp-transport.is-embedded-nav #fmpRepeatBtn {
+  display: none !important;
+}
+
+/* Smaller popup */
+#fmpRoot.is-compact .fmp-transport {
+  gap: 8px;
+  padding: 0 30px;
+}
+
+#fmpRoot.is-compact .fmp-transport .fmp-ctrl {
+  flex-basis: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+#fmpRoot.is-compact .fmp-transport .fmp-ctrl.is-play {
+  flex-basis: 36px;
+  width: 36px;
+  height: 36px;
+}
+
       .fmp-ctrl {
         width: 28px;
         height: 28px;
@@ -527,6 +594,21 @@
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       }
       .fmp-ctrl.is-play:hover { background: #f1f5f9; transform: scale(1.06); }
+
+.fmp-ctrl:focus-visible,
+.fmp-tbtn:focus-visible {
+  outline: 2px solid #86efac;
+  outline-offset: 3px;
+}
+
+.fmp-ctrl:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fmp-transport .fmp-ctrl:not(.is-play):active {
+  transform: scale(0.92);
+}
 
       .fmp-vol-row {
         display: flex;
@@ -1535,16 +1617,43 @@
     const muteBtn = q('#fmpMuteBtn');
     if (!volRow || !slider || !pctEl || !muteBtn) return;
 
-    const showCustomVol = usesCustomControls();
-    volRow.hidden = !showCustomVol;
-    if (!showCustomVol) return;
+    // Keep the volume row visible for every source. Only enable controls
+    // when the active player exposes a real volume API to this page.
+    volRow.hidden = false;
+    volRow.style.display = 'flex';
 
-    const pct = prefs.muted ? 0 : Math.round(clamp(prefs.volume, 0, 1) * 100);
+    const t = fmpState.track;
+    const isSpotify = t?.source === 'spotify';
+    const isYtFallback = t?.source === 'youtube' && (!ytPlayer || !ytReady || fmpState.ytApiUnsupported);
+    const canControlVolume = Boolean(!t || t.source === 'cloud' || t.source === 'preview' || (t.source === 'youtube' && ytPlayer && ytReady));
+
+    slider.disabled = !canControlVolume;
+    muteBtn.disabled = !canControlVolume;
+
+    const pct = prefs.muted
+      ? 0
+      : Math.round(clamp(prefs.volume, 0, 1) * 100);
     slider.value = String(pct);
     paintSliderFill(slider, pct, '#22c55e');
-    pctEl.textContent = `${pct}%`;
-    muteBtn.textContent = (prefs.muted || pct === 0) ? '🔇' : (pct < 45 ? '🔉' : '🔊');
-    slider.title = `Volume: ${pct}% (scroll wheel to adjust)`;
+
+    if (isSpotify) {
+      pctEl.textContent = 'In Spotify';
+      pctEl.title = 'Spotify embeds do not expose volume control to FORMA. Use the volume control inside the Spotify player.';
+    } else if (isYtFallback) {
+      pctEl.textContent = 'In YouTube';
+      pctEl.title = 'YouTube API controls are unavailable. Use the volume control inside the YouTube player.';
+    } else {
+      pctEl.textContent = `${pct}%`;
+      pctEl.title = 'FORMA player volume';
+    }
+
+    muteBtn.textContent = (prefs.muted || pct === 0) ? '🔇' : pct < 45 ? '🔉' : '🔊';
+    muteBtn.title = canControlVolume
+      ? (prefs.muted ? 'Unmute' : 'Mute')
+      : (isSpotify ? 'Control volume inside the Spotify player' : 'Control volume inside the YouTube player');
+    slider.title = canControlVolume
+      ? 'Adjust playback volume'
+      : (isSpotify ? 'Spotify embed volume is controlled inside Spotify' : 'YouTube fallback volume is controlled inside YouTube');
   }
 
   function syncProgressUI() {

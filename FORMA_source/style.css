@@ -2847,3 +2847,92 @@ body.dark .account-state-badge.is-signed-in { color: #67dfa0; }
 .ml-vibes[hidden] { display: none; }
 .ml-extras [hidden] { display: none !important; }
 .cover-gallery .empty { grid-column: 1 / -1; }
+/* Mini-player volume button — smaller and left aligned */
+#fmpVolumeBtn {
+  width: 12px !important;
+  height: 12px !important;
+  min-width: 12px !important;
+  min-height: 12px !important;
+  padding: 0 !important;
+  font-size: 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Align volume with the transport controls */
+.fmp-transport {
+  align-items: center;
+}
+
+#fmpVolumeBtn {
+  align-self: center;
+  margin-right: auto;
+}
+
+/* FORMA — Timer alarm settings */
+.timer-alarm-card {
+  width: min(100%, 470px);
+  margin: 22px auto 12px;
+  padding: 18px;
+  border: 1px solid var(--border, rgba(120,120,120,.2));
+  border-radius: 16px;
+  background: var(--card, rgba(128,128,128,.06));
+  box-sizing: border-box;
+}
+
+.timer-alarm-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.timer-alarm-heading h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+
+.timer-alarm-kicker {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  opacity: .65;
+  font-weight: 700;
+}
+
+.timer-alarm-options {
+  display: grid;
+  gap: 10px;
+}
+
+.timer-alarm-options > label,
+.alarm-volume-row label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.timer-alarm-options .field {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.alarm-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.alarm-volume-row input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.alarm-volume-row span {
+  min-width: 36px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

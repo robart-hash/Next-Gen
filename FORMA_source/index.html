@@ -408,7 +408,40 @@
           <button type="button" data-min="45">45 min</button>
           <button type="button" data-min="60">60 min</button>
         </div>
+        <!-- FORMA TIMER ALARM SETTINGS -->
+<div class="timer-alarm-card">
+  <div class="timer-alarm-heading">
+    <div>
+      <span class="timer-alarm-kicker">SESSION COMPLETE</span>
+      <h3>Alarm sound</h3>
+    </div>
+    <button type="button" class="btn" id="previewAlarmBtn">▶ Preview</button>
+  </div>
 
+  <div class="timer-alarm-options">
+    <label for="alarmSoundSelect">Choose your ringtone</label>
+    <select class="field" id="alarmSoundSelect">
+      <option value="gentle">Gentle Bell</option>
+      <option value="digital">Digital Pulse</option>
+      <option value="classic">Classic Alarm</option>
+      <option value="zen">Zen Chime</option>
+      <option value="urgent">Wake Up</option>
+      <option value="custom">My Custom Sound</option>
+    </select>
+
+    <label for="customAlarmUpload">Upload your own ringtone</label>
+    <input class="field" type="file" id="customAlarmUpload"
+      accept="audio/*">
+
+    <div class="alarm-volume-row">
+      <label for="alarmVolume">Volume</label>
+      <input type="range" id="alarmVolume" min="0" max="100" value="70">
+      <span id="alarmVolumeValue">70%</span>
+    </div>
+
+    <button type="button" class="btn" id="stopAlarmBtn">■ Stop alarm</button>
+  </div>
+</div>
         <div class="focus-today muted" id="focusToday"></div>
         <div id="laps" class="laps-list"></div>
       </div>
